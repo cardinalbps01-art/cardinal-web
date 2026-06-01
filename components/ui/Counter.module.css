@@ -1,0 +1,14 @@
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.value {
+  color: inherit;
+}
+
+.label {
+  color: inherit;
+  opacity: 0.8;
+}

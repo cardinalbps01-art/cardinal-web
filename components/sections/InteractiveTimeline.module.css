@@ -1,0 +1,191 @@
+.header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 56px auto;
+}
+
+.headline {
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+.timelineContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .timelineContainer {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.phaseWrapper {
+  flex: 1;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (min-width: 1024px) {
+  .phaseWrapper {
+    transform: translateX(-20px);
+  }
+}
+
+.animateIn {
+  animation: slideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+
+.phaseCard {
+  padding: 32px !important;
+  border-top: 4px solid var(--color-red);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.expanded {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-navy);
+}
+
+.cardHeader {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.phaseBadge {
+  display: inline-block;
+  background-color: var(--color-red-light);
+  color: var(--color-red);
+  padding: 4px 12px;
+  border-radius: 40px;
+  font-size: 11px;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.title {
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.summary {
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+}
+
+.expandBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-red);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.expandText {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+
+.expandBtn:hover .expandText {
+  text-decoration-color: var(--color-red);
+}
+
+.detailContent {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out, opacity 0.4s ease-out, margin-top 0.4s ease-out;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.contentOpen {
+  max-height: 400px;
+  opacity: 1;
+  margin-top: 24px;
+}
+
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--color-text-primary);
+}
+
+.bulletIcon {
+  color: var(--color-red);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .connector {
+    transform: rotate(90deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .connector {
+    margin-top: 60px; /* Align roughly with title */
+  }
+}
+
+.animateConnector {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phaseWrapper, .connector {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .detailContent {
+    transition: none;
+  }
+}

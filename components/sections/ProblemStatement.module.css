@@ -1,0 +1,91 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  text-align: center;
+  max-width: 800px;
+  margin-bottom: 48px;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.headline {
+  color: #FFFFFF;
+  margin-bottom: 24px;
+}
+
+.bodyText {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--color-red);
+  padding: 16px 20px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.animateCard {
+  animation: fadeUpCard 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeUpCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardText {
+  color: #FFFFFF;
+}
+
+.footer {
+  text-align: center;
+  max-width: 800px;
+}
+
+.closingLine {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

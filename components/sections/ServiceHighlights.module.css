@@ -1,0 +1,238 @@
+/* ===== OUR PROCESS — 3-Column Grid (matching About & Services) ===== */
+.topGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .topGrid {
+    grid-template-columns: 1.5fr 3.5fr 4.5fr;
+    gap: 80px;
+  }
+}
+
+/* ===== Kicker Column ===== */
+.colKicker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.kickerText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kickerLine {
+  height: 1px;
+  background-color: var(--color-border);
+  width: 100%;
+}
+
+/* ===== Headline Column ===== */
+.colHeadline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .colHeadline {
+    position: sticky;
+    top: 120px;
+    align-self: flex-start;
+  }
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(37px, 4.6vw, 59px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-navy-dark);
+  letter-spacing: -0.02em;
+}
+
+.leadParagraph {
+  color: #718096;
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ===== Testimonial ===== */
+.testimonial {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.testimonialAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-navy-dark);
+}
+
+.testimonialContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.testimonialStars {
+  display: flex;
+  gap: 2px;
+  color: #F59E0B;
+  font-size: 14px;
+}
+
+.testimonialText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy-dark);
+}
+
+/* ===== Cards Column ===== */
+.colCards {
+  /* Takes up the right column */
+}
+
+.cardsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== Process Card ===== */
+.processCard {
+  background-color: #f8fafc;
+  border: 1px solid #fee2e2;
+  padding: 48px 40px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: box-shadow 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .processCard {
+    position: sticky;
+  }
+
+  .processCard:nth-child(1) { top: 100px; }
+  .processCard:nth-child(2) { top: 110px; }
+  .processCard:nth-child(3) { top: 120px; }
+  .processCard:nth-child(4) { top: 130px; }
+  .processCard:nth-child(5) { top: 140px; }
+}
+
+.processCard:hover {
+  box-shadow: 0 8px 24px rgba(198, 40, 40, 0.06);
+}
+
+/* Card Top Line */
+.cardTopLine {
+  width: 100%;
+  height: 1px;
+  background-color: #e2e8f0;
+  margin-bottom: 24px;
+}
+
+/* Step Label */
+.stepLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-red);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Card Title */
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--color-navy-dark);
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+/* Card Description */
+.cardDescription {
+  font-size: 20px;
+  line-height: 1.65;
+  color: #64748b;
+  margin: 0 0 28px 0;
+  font-weight: 400;
+}
+
+/* Card Bullet List */
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.plusIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.bulletText {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-navy-dark);
+  line-height: 1.5;
+}
+
+/* ===== Mobile Adjustments ===== */
+@media (max-width: 767px) {
+  .headline {
+    font-size: 32px;
+  }
+
+  .processCard {
+    padding: 32px 24px;
+    min-height: auto;
+  }
+
+  .cardTitle {
+    font-size: 26px;
+  }
+}

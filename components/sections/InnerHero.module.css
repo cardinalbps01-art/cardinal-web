@@ -1,0 +1,133 @@
+.heroSection {
+  background-color: var(--color-navy-dark);
+  padding: 80px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    padding: 120px 0 96px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 2;
+}
+
+.kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  color: #FFFFFF;
+  font-weight: 400;
+  margin: 0;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  max-width: 90%;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  background-color: var(--color-red);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.primaryBtn:hover {
+  background-color: var(--color-red-hover);
+}
+
+.secondaryBtn {
+  background-color: transparent;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color 0.2s;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+}
+
+.secondaryBtn:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 500px;
+  z-index: 2;
+}
+
+.image {
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  z-index: 2;
+  position: relative;
+}
+
+.accentShape {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 80%;
+  height: 90%;
+  background-color: var(--color-red);
+  border-radius: 24px;
+  transform: rotate(6deg);
+  z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .accentShape {
+    right: -20%;
+    transform: rotate(8deg);
+  }
+}

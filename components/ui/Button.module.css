@@ -1,0 +1,56 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+/* Sizes */
+.size-default {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.size-large {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+/* Variants */
+.variant-primary {
+  background-color: var(--color-red);
+  color: #FFFFFF;
+  border: none;
+}
+.variant-primary:hover {
+  background-color: var(--color-red-hover);
+  box-shadow: var(--shadow-cta);
+}
+
+.variant-secondary {
+  background-color: transparent;
+  color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+}
+.variant-secondary:hover {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.variant-tertiary {
+  background-color: transparent;
+  color: var(--color-red);
+  border: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+.variant-tertiary:hover {
+  text-decoration: underline;
+}

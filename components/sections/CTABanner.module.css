@@ -1,0 +1,196 @@
+.bgRed {
+  background: linear-gradient(135deg, #C62828 0%, #8E0000 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle light flare for a premium feel */
+.bgRed::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bgDark {
+  background: var(--gradient-hero);
+}
+
+.bgBlue {
+  background-color: #0062FF; /* Bright, vibrant blue that pops */
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- HORIZONTAL LAYOUT (Image match) --- */
+
+.horizontalCard {
+  border-radius: 24px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+  .horizontalCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 64px;
+  }
+}
+
+.horizontalText {
+  flex: 1 1 auto;
+  max-width: 600px;
+}
+
+.headlineHorizontal {
+  color: #FFFFFF;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.descriptionHorizontal {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 16px;
+  text-align: left;
+}
+
+.horizontalCtas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) {
+  .horizontalCtas {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+}
+
+/* --- CENTERED LAYOUT --- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.headline {
+  color: #FFFFFF;
+  margin-bottom: 32px;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 48px;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (min-width: 768px) {
+  .ctas {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+    gap: 20px;
+  }
+}
+
+.btnWhiteSolid {
+  background-color: #FFFFFF !important;
+  color: #B71C1C !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(139, 0, 0, 0.4) !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.2s ease !important;
+  font-weight: 700 !important;
+  padding: 16px 32px !important;
+}
+
+.btnWhiteSolid:hover {
+  background-color: #F8FAFC !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 14px 32px rgba(139, 0, 0, 0.5) !important;
+}
+
+.btnWhiteOutline {
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
+  color: #FFFFFF !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(4px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, background-color 0.3s ease !important;
+  font-weight: 600 !important;
+  padding: 16px 32px !important;
+}
+
+.btnWhiteOutline:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-4px) !important;
+}
+
+/* --- BLUE VARIANT BUTTONS (Pill shaped to match image) --- */
+
+.btnWhiteSolidBlue {
+  background-color: #FFFFFF !important;
+  color: #000000 !important; /* Dark text as in image */
+  border: none !important;
+  border-radius: 100px !important; /* Pill shape */
+  font-weight: 500 !important;
+  padding: 16px 32px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.btnWhiteSolidBlue:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btnWhiteOutlineBlue {
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+  background-color: transparent !important;
+  border-radius: 100px !important; /* Pill shape */
+  font-weight: 500 !important;
+  padding: 16px 32px !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.btnWhiteOutlineBlue:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-2px) !important;
+}

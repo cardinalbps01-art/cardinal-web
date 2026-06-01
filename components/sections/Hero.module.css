@@ -1,0 +1,172 @@
+.heroWrapper {
+  background-color: #FFFFFF;
+  padding: 0;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 64px 0;
+  border-radius: 0;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: calc(100vh - 90px);
+  }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.kicker {
+  font-size: clamp(12px, 1.2vw, 15px); /* Increased size by ~8% and made it responsive */
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #DFFF00 !important; /* Neon yellow */
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.headline {
+  font-size: clamp(52px, 7.2vw, 84px); /* Increased by another 20% */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 3px; /* Increased letter spacing */
+  color: #FFFFFF;
+  margin-bottom: 24px;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .headline {
+    letter-spacing: 1px;
+  }
+}
+
+.lineBreak {
+  display: block;
+}
+
+.line {
+  display: inline-block;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .line {
+    white-space: nowrap;
+  }
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.animateHeadline .word {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeElement {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.animateFade {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.period {
+  color: var(--color-red);
+}
+
+.description {
+  font-size: 19px; /* Refined size for HubSpot feel */
+  font-weight: 400;
+  line-height: 1.6;
+  color: #FFFFFF;
+  max-width: 680px; /* Slightly wider to accommodate text nicely */
+  margin: 0 auto 40px;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .ctas {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+}
+
+.whiteOutlineBtn {
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+.whiteOutlineBtn:hover {
+  background-color: #FFFFFF !important;
+  color: var(--color-navy-dark) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+  .word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

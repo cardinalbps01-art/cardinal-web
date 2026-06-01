@@ -1,0 +1,65 @@
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.headline {
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.column {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid; /* Color applied via inline style */
+}
+
+.iconWrapper {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.colTitle {
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.itemText {
+  color: var(--color-text-secondary);
+}

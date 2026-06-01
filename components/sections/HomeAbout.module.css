@@ -1,0 +1,88 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    /* Precise matching of the image's proportions */
+    grid-template-columns: 1.5fr 3.5fr 4.5fr; 
+    gap: 80px; /* Large spacious gap */
+  }
+}
+
+/* Col 1 */
+.colKicker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+.kickerText {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b; /* Lighter grey/blue */
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.kickerLine {
+  height: 1px;
+  background-color: var(--color-border);
+  width: 100%;
+}
+
+/* Col 2 */
+.headline {
+  font-family: var(--font-heading); /* Switch to Philosopher */
+  font-size: clamp(37px, 4.6vw, 59px);
+  font-weight: 400; /* Lightest weight available for Philosopher */
+  line-height: 1.1;
+  color: var(--color-navy-dark);
+  letter-spacing: -0.02em;
+}
+
+/* Col 3 */
+.colContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.leadParagraph {
+  color: var(--color-navy-dark);
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.6;
+}
+.paragraph {
+  color: #718096; /* Lighter grey */
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
+  font-weight: 400;
+}
+.link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--color-navy-dark);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #CBD5E1;
+  transition: color 0.2s, text-decoration-color 0.2s;
+  align-self: flex-start;
+}
+.link:hover {
+  color: var(--color-red);
+  text-decoration-color: var(--color-red);
+}

@@ -1,0 +1,105 @@
+.tabContent {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.purpose {
+  color: var(--color-text-secondary);
+  max-width: 700px;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    flex-direction: row;
+  }
+}
+
+.servicesCol {
+  flex: 1;
+}
+
+@media (min-width: 1024px) {
+  .servicesCol {
+    flex: 0 0 65%;
+  }
+}
+
+.outcomesCol {
+  flex: 1;
+  background-color: #FFFFFF;
+  padding: 32px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .outcomesCol {
+    flex: 0 0 30%;
+  }
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.listItem, .outcomeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.listText {
+  color: var(--color-text-primary);
+}
+
+.outcomesTitle {
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.outcomesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordionWrapper {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 0 32px;
+  box-shadow: var(--shadow-card);
+}

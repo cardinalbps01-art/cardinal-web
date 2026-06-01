@@ -1,0 +1,28 @@
+.section {
+  width: 100%;
+}
+
+.spacing-none {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.spacing-xs {
+  padding-top: var(--space-xs);
+  padding-bottom: var(--space-xs);
+}
+
+.spacing-sm {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+}
+
+.spacing-md {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.spacing-lg {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}

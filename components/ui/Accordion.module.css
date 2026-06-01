@@ -1,0 +1,143 @@
+.accordion {
+  width: 100%;
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-text-primary);
+  transition: color 0.2s ease;
+}
+
+.trigger:hover {
+  color: var(--color-red);
+}
+
+.question {
+  padding-right: 24px;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.trigger:hover .icon {
+  color: var(--color-red);
+}
+
+.contentWrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  opacity: 0;
+}
+
+.contentOpen {
+  max-height: 500px; /* Safe upper bound for text */
+  opacity: 1;
+}
+
+.contentInner {
+  padding-bottom: 24px;
+}
+
+.answer {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contentWrapper {
+    transition: none;
+  }
+}
+
+/* --- PILL VARIANT --- */
+
+.accordionPill {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .accordionPill {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+}
+
+.itemPill {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.itemPill:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.itemPill .trigger {
+  padding: 24px 32px;
+  border-bottom: none;
+}
+
+.questionPill {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.itemPill .icon {
+  background: var(--color-navy); /* Theme color */
+  color: #FFFFFF;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background-color 0.2s ease;
+}
+
+.itemPill .trigger:hover .icon {
+  background: var(--color-red); /* Theme color hover */
+}
+
+.itemPill .iconOpen {
+  transform: rotate(-180deg);
+}
+
+.itemPill .contentInner {
+  padding: 0 32px 32px 32px;
+}
+
+.answerPill {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}

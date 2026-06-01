@@ -1,0 +1,118 @@
+.chatWidget {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 260px; /* Reduced by ~30% */
+  z-index: 10;
+  pointer-events: none;
+  transform-origin: bottom right;
+  transform: translateY(10%);
+}
+
+@media (max-width: 1440px) {
+  .chatWidget {
+    transform: translateY(10%) scale(0.85);
+  }
+}
+
+@media (max-width: 1023px) {
+  .chatWidget {
+    display: none;
+  }
+}
+
+.bubble {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 16px; /* Reduced padding */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Reduced gap */
+  opacity: 0;
+  transform: translateY(20px);
+  max-width: 220px; /* Reduced max-width */
+}
+
+.userBubble {
+  align-self: flex-end;
+  background-color: #F0F4F8; /* Distinguish user bubble */
+  border-bottom-right-radius: 4px;
+  animation: userCycle 8s infinite;
+  animation-delay: 1.5s;
+}
+
+.agentBubble {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--color-border);
+  animation: agentCycle 8s infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes userCycle {
+  0%, 6% { opacity: 0; transform: translateY(20px); }
+  10%, 93% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes agentCycle {
+  0%, 31% { opacity: 0; transform: translateY(20px); }
+  35%, 93% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Reduced gap */
+}
+
+.userHeader {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 22px; /* Reduced size */
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top;
+  filter: blur(0.5px);
+}
+
+.agentAvatar {
+  background-color: #FFFFFF;
+}
+
+.agentAvatarIcon {
+  width: 16px;
+  height: 16px;
+  fill: #FFFFFF;
+}
+
+.name {
+  font-size: 12px; /* Reduced size */
+  font-weight: 500;
+  color: #555555;
+}
+
+.message {
+  font-size: 13px; /* Reduced size */
+  line-height: 1.4;
+  color: #111111;
+  margin: 0;
+}
