@@ -73,7 +73,8 @@ export default function Navbar() {
                   fill
                   sizes="(max-width: 768px) 359px, (max-width: 1024px) 449px, 538px"
                   priority
-                  className={styles.logo} 
+                  className={styles.logo}
+                  style={{ objectFit: 'contain', objectPosition: 'left center' }}
                 />
               </div>
           </Link>
